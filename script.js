@@ -1,3 +1,4 @@
+const deck = document.querySelector("#deck");
 const slides = Array.from(document.querySelectorAll(".slide"));
 const progressDots = Array.from(document.querySelectorAll(".progress-dot"));
 const currentSlideLabel = document.querySelector("#currentSlide");
@@ -10,6 +11,8 @@ const closeSourcesButton = document.querySelector("#closeSources");
 const sourcePanels = Array.from(document.querySelectorAll(".source-panel"));
 const drawerContext = document.querySelector("#drawerContext");
 const comparisonButtons = Array.from(document.querySelectorAll(".comparison-tab"));
+const timelineToggles = Array.from(document.querySelectorAll("[data-timeline-toggle]"));
+const timelineCloseButtons = Array.from(document.querySelectorAll(".timeline-close"));
 
 let currentIndex = 0;
 let lastFocusedElement = null;
@@ -22,9 +25,21 @@ function formatSlideNumber(index) {
   return String(index + 1).padStart(2, "0");
 }
 
+function getClosestSlideIndex() {
+  const deckTop = deck?.getBoundingClientRect().top || 0;
+
+  return slides.reduce(
+    (best, slide, index) => {
+      const distance = Math.abs(slide.getBoundingClientRect().top - deckTop);
+      return distance < best.distance ? { index, distance } : best;
+    },
+    { index: currentIndex, distance: Number.POSITIVE_INFINITY }
+  ).index;
+}
+
 function goToSlide(index) {
   const nextIndex = clampSlideIndex(index);
-  slides[nextIndex].scrollIntoView({ behavior: "smooth", block: "start" });
+  deck.scrollTop = slides[nextIndex].offsetTop;
   updateActiveSlide(nextIndex);
 }
 
@@ -86,6 +101,7 @@ function openSourceDrawer() {
   }
 
   lastFocusedElement = document.activeElement;
+  updateActiveSlide(getClosestSlideIndex());
   sourceDrawer.classList.add("is-open");
   sourceDrawer.setAttribute("aria-hidden", "false");
   sourceBackdrop.hidden = false;
@@ -117,6 +133,27 @@ function setComparisonFocus(focus) {
   });
 }
 
+function setTimelineDetail(toggle, expanded) {
+  const timelineItem = toggle.closest(".timeline-item");
+  const detail = timelineItem?.querySelector(".timeline-detail");
+
+  if (!timelineItem || !detail) {
+    return;
+  }
+
+  toggle.setAttribute("aria-expanded", String(expanded));
+  timelineItem.classList.toggle("is-expanded", expanded);
+  detail.hidden = !expanded;
+}
+
+function closeAllTimelineDetails(exceptToggle = null) {
+  timelineToggles.forEach((toggle) => {
+    if (toggle !== exceptToggle) {
+      setTimelineDetail(toggle, false);
+    }
+  });
+}
+
 progressDots.forEach((dot) => {
   dot.addEventListener("click", () => {
     goToSlide(Number(dot.dataset.targetSlide));
@@ -141,6 +178,26 @@ comparisonButtons.forEach((button) => {
   });
 });
 
+timelineToggles.forEach((toggle) => {
+  toggle.addEventListener("click", () => {
+    const isExpanded = toggle.getAttribute("aria-expanded") === "true";
+    closeAllTimelineDetails(toggle);
+    setTimelineDetail(toggle, !isExpanded);
+  });
+});
+
+timelineCloseButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    const timelineItem = button.closest(".timeline-item");
+    const toggle = timelineItem?.querySelector("[data-timeline-toggle]");
+
+    if (toggle) {
+      setTimelineDetail(toggle, false);
+      toggle.focus();
+    }
+  });
+});
+
 document.addEventListener("keydown", handleKeyboardNavigation);
 
 if ("IntersectionObserver" in window) {
@@ -155,22 +212,15 @@ if ("IntersectionObserver" in window) {
       }
     },
     {
+      root: deck,
       threshold: [0.52, 0.72],
     }
   );
 
   slides.forEach((slide) => observer.observe(slide));
 } else {
-  window.addEventListener("scroll", () => {
-    const closest = slides.reduce(
-      (best, slide, index) => {
-        const distance = Math.abs(slide.getBoundingClientRect().top);
-        return distance < best.distance ? { index, distance } : best;
-      },
-      { index: 0, distance: Number.POSITIVE_INFINITY }
-    );
-
-    updateActiveSlide(closest.index);
+  deck?.addEventListener("scroll", () => {
+    updateActiveSlide(getClosestSlideIndex());
   });
 }
 
