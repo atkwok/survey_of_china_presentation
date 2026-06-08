@@ -24,6 +24,7 @@ assert.match(html, /Institute of International Education\.\s*\(2025\)/, "current
 
 assert.match(css, /scroll-snap-type:\s*y\s+mandatory/, "deck must use vertical scroll snap");
 assert.match(css, /\.citation-footer/, "citation footer styles are required");
+assert.match(css, /--slide-text-min:\s*20px/, "non-citation slide text must define a 20px minimum");
 assert.match(css, /:hover/, "hover focus effects are required");
 assert.match(css, /prefers-reduced-motion/, "reduced-motion handling is required");
 
