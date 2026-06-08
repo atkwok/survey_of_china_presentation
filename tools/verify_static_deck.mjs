@@ -14,6 +14,7 @@ assert.equal(citationMatches.length, 11, "each slide must contain one citation f
 assert.match(html, /id="sourceDrawer"/, "source drawer markup is required");
 assert.match(html, /data-slide="9"[\s\S]*reflection placeholder/i, "slide 9 must remain a reflection placeholder");
 assert.match(html, /Balancing Internationalization and Local Academic Standpoints of Chinese Universities under the Double First-Class Initiative/, "slide 1 title must match requested topic");
+assert.match(html, /connector-global[\s\S]*connector-national[\s\S]*connector-local/, "slide 1 must use explicit system-map connector lines");
 assert.match(html, /data-timeline-toggle/, "slide 2 timeline items must expose clickable detail toggles");
 assert.match(html, /Only papers[\s\S]*Only titles[\s\S]*Only academic credentials[\s\S]*Only awards[\s\S]*Only projects/i, "slide 5 must list the five onlys");
 assert.match(html, /<img[\s\S]*Zhejiang University/i, "slide 8 must include a Zhejiang University image");

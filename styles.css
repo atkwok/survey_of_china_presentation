@@ -302,6 +302,16 @@ h3 {
   min-height: min(410px, calc(100svh - var(--chrome-h) - 160px));
 }
 
+.system-connector {
+  position: absolute;
+  z-index: 0;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(24, 33, 43, 0), rgba(24, 33, 43, 0.36), rgba(24, 33, 43, 0));
+  pointer-events: none;
+  transform-origin: center;
+}
+
 .system-node,
 .system-core,
 .timeline-item,
@@ -364,6 +374,7 @@ h3 {
 
 .system-node {
   position: absolute;
+  z-index: 2;
   width: min(48%, 260px);
   padding: 16px;
 }
@@ -391,13 +402,13 @@ h3 {
 }
 
 .global-node {
-  top: 6%;
+  top: 4%;
   left: 6%;
   background: var(--global-soft);
 }
 
 .national-node {
-  top: 6%;
+  top: 4%;
   right: 4%;
   background: var(--national-soft);
 }
@@ -410,6 +421,7 @@ h3 {
 
 .system-core {
   position: absolute;
+  z-index: 3;
   inset: 38% auto auto 50%;
   width: min(58%, 290px);
   padding: 18px;
@@ -419,23 +431,25 @@ h3 {
   text-align: center;
 }
 
-.system-map::before,
-.system-map::after {
-  content: "";
-  position: absolute;
-  border: 1px solid rgba(24, 33, 43, 0.2);
-  pointer-events: none;
+.connector-global {
+  left: 27%;
+  top: 38%;
+  width: 28%;
+  transform: rotate(32deg);
 }
 
-.system-map::before {
-  inset: 21% 20% 36% 20%;
-  border-bottom: 0;
+.connector-national {
+  right: 21%;
+  top: 37%;
+  width: 29%;
+  transform: rotate(-30deg);
 }
 
-.system-map::after {
-  left: 50%;
-  top: 52%;
-  height: 24%;
+.connector-local {
+  left: 43%;
+  top: 61%;
+  width: 22%;
+  transform: rotate(88deg);
 }
 
 .timeline {
@@ -1115,8 +1129,7 @@ blockquote {
     min-height: auto;
   }
 
-  .system-map::before,
-  .system-map::after,
+  .system-connector,
   .cycle-diagram::before {
     display: none;
   }
