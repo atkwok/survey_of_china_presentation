@@ -30,6 +30,8 @@ assert.match(css, /\.citation-footer/, "citation footer styles are required");
 assert.match(css, /--slide-text-min:\s*20px/, "non-citation slide text must define a 20px minimum");
 assert.match(css, /\.timeline-detail[\s\S]*position:\s*fixed/, "timeline details must expand as modal-style panels");
 assert.match(css, /\.timeline-detail[\s\S]*width:\s*min\(1100px,\s*calc\(100vw - 96px\)\)/, "timeline modal must be large and nearly fill the screen");
+assert.doesNotMatch(css, /@media\s*\(max-width:\s*980px\)[\s\S]*\.timeline-detail\s*\{[\s\S]*position:\s*static/, "timeline modal must remain viewport-fixed in narrow presentation windows");
+assert.match(css, /\.timeline-item\.is-expanded[\s\S]*transform:\s*none/, "expanded timeline cards must not transform the fixed modal containing block");
 assert.match(css, /:hover/, "hover focus effects are required");
 assert.match(css, /prefers-reduced-motion/, "reduced-motion handling is required");
 

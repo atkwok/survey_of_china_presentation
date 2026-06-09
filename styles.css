@@ -547,6 +547,7 @@ h3 {
 .timeline-item.is-expanded {
   z-index: 55;
   border-color: rgba(11, 114, 133, 0.45);
+  transform: none;
 }
 
 .year {
@@ -1097,11 +1098,6 @@ blockquote {
 
   .timeline-item {
     min-height: auto;
-  }
-
-  .timeline-detail {
-    position: static;
-    margin-top: 10px;
   }
 
   .cycle-step {
