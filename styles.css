@@ -499,12 +499,12 @@ h3 {
   z-index: 60;
   left: 50%;
   top: 50%;
-  width: min(760px, calc(100vw - 96px));
-  min-height: 250px;
+  width: min(1100px, calc(100vw - 96px));
+  min-height: min(560px, calc(100svh - 96px));
   display: grid;
   place-items: center;
-  gap: 10px;
-  padding: 34px 38px;
+  gap: 18px;
+  padding: 44px 54px;
   border: 1px solid rgba(24, 33, 43, 0.16);
   border-radius: var(--radius);
   background: rgba(255, 253, 248, 0.98);
@@ -513,22 +513,31 @@ h3 {
   transform: translate(-50%, -50%);
 }
 
-.timeline-detail p {
+.timeline-detail-content {
+  display: grid;
+  gap: 18px;
+  width: min(100%, 920px);
+}
+
+.timeline-detail h3 {
   margin: 0;
-  color: #2d3744;
-  font-size: clamp(1.32rem, 2vw, 1.72rem);
-  line-height: 1.42;
+  color: var(--ink);
+  font-size: clamp(2rem, 3vw, 3rem);
+  line-height: 1.08;
   text-align: center;
 }
 
-.timeline-detail::after {
-  content: "Click anywhere to close";
-  display: block;
-  color: var(--muted);
-  font-size: var(--slide-text-min);
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+.timeline-detail ul {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding-left: 1.2em;
+}
+
+.timeline-detail li {
+  color: #2d3744;
+  font-size: clamp(1.25rem, 1.8vw, 1.55rem);
+  line-height: 1.38;
 }
 
 .timeline-detail[hidden] {

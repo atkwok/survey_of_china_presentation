@@ -17,6 +17,8 @@ assert.match(html, /Balancing Internationalization and Local Academic Standpoint
 assert.match(html, /connector-global[\s\S]*connector-national[\s\S]*connector-local/, "slide 1 must use explicit system-map connector lines");
 assert.match(html, /<article class="timeline-item" role="button" tabindex="0" data-timeline-toggle/, "slide 2 timeline cards must be the clickable detail toggles");
 assert.doesNotMatch(html, />Details<\/button>/, "slide 2 must not use separate Details buttons");
+assert.doesNotMatch(html + css, /Click anywhere to close/i, "timeline modal must not show click-to-close helper text");
+assert.match(html, /timeline-1995-detail[\s\S]*<ul>[\s\S]*timeline-1998-detail[\s\S]*<ul>[\s\S]*timeline-2015-detail[\s\S]*<ul>[\s\S]*timeline-2022-detail[\s\S]*<ul>/, "each timeline modal must contain bullet-point details");
 assert.match(html, /Only papers[\s\S]*Only titles[\s\S]*Only academic credentials[\s\S]*Only awards[\s\S]*Only projects/i, "slide 5 must list the five onlys");
 assert.match(html, /<img[\s\S]*Zhejiang University/i, "slide 8 must include a Zhejiang University image");
 assert.match(html, /data-slide="11"[\s\S]*Full Source List/i, "slide 11 must provide a full source list");
@@ -27,6 +29,7 @@ assert.match(css, /scroll-snap-type:\s*y\s+mandatory/, "deck must use vertical s
 assert.match(css, /\.citation-footer/, "citation footer styles are required");
 assert.match(css, /--slide-text-min:\s*20px/, "non-citation slide text must define a 20px minimum");
 assert.match(css, /\.timeline-detail[\s\S]*position:\s*fixed/, "timeline details must expand as modal-style panels");
+assert.match(css, /\.timeline-detail[\s\S]*width:\s*min\(1100px,\s*calc\(100vw - 96px\)\)/, "timeline modal must be large and nearly fill the screen");
 assert.match(css, /:hover/, "hover focus effects are required");
 assert.match(css, /prefers-reduced-motion/, "reduced-motion handling is required");
 
