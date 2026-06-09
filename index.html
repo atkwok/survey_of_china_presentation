@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Double First-Class: Internationalization and Local Academic Standpoints</title>
     <meta name="description" content="Static interactive presentation deck on Chinese universities under the Double First-Class Initiative.">
-    <link rel="stylesheet" href="styles.css?v=layout-20260609">
+    <link rel="stylesheet" href="styles.css?v=timeline-modal-20260609">
   </head>
   <body>
     <a class="skip-link" href="#deck">Skip to slides</a>
@@ -88,44 +88,36 @@
             <p class="lede">DFC builds on earlier capacity-building programs, then shifts attention toward discipline construction, differentiated development, and periodic review.</p>
           </div>
           <div class="visual timeline" aria-label="Timeline from Project 211 to Double First-Class">
-            <article class="timeline-item">
+            <article class="timeline-item" role="button" tabindex="0" data-timeline-toggle aria-expanded="false" aria-controls="timeline-1995-detail">
               <span class="year">1995</span>
               <h3>Project 211</h3>
               <p>Raise capacity across key universities for the 21st century.</p>
-              <button class="timeline-toggle" type="button" data-timeline-toggle aria-expanded="false">Details</button>
-              <div class="timeline-detail" hidden>
+              <div class="timeline-detail" id="timeline-1995-detail" role="dialog" aria-label="Project 211 details" hidden>
                 <p>Project 211 concentrated investment in selected universities and key disciplines, helping expand research infrastructure and graduate education.</p>
-                <button class="timeline-close" type="button">Close</button>
               </div>
             </article>
-            <article class="timeline-item">
+            <article class="timeline-item" role="button" tabindex="0" data-timeline-toggle aria-expanded="false" aria-controls="timeline-1998-detail">
               <span class="year">1998</span>
               <h3>Project 985</h3>
               <p>Support a smaller group of institutions with stronger global aspirations.</p>
-              <button class="timeline-toggle" type="button" data-timeline-toggle aria-expanded="false">Details</button>
-              <div class="timeline-detail" hidden>
+              <div class="timeline-detail" id="timeline-1998-detail" role="dialog" aria-label="Project 985 details" hidden>
                 <p>Project 985 emphasized internationally visible research universities, laboratories, talent recruitment, and global benchmarking.</p>
-                <button class="timeline-close" type="button">Close</button>
               </div>
             </article>
-            <article class="timeline-item">
+            <article class="timeline-item" role="button" tabindex="0" data-timeline-toggle aria-expanded="false" aria-controls="timeline-2015-detail">
               <span class="year">2015</span>
               <h3>DFC plan</h3>
               <p>World-class universities and disciplines with Chinese characteristics.</p>
-              <button class="timeline-toggle" type="button" data-timeline-toggle aria-expanded="false">Details</button>
-              <div class="timeline-detail" hidden>
+              <div class="timeline-detail" id="timeline-2015-detail" role="dialog" aria-label="DFC plan details" hidden>
                 <p>The DFC plan connects international excellence with Chinese characteristics, emphasizing first-class universities and first-class disciplines.</p>
-                <button class="timeline-close" type="button">Close</button>
               </div>
             </article>
-            <article class="timeline-item">
+            <article class="timeline-item" role="button" tabindex="0" data-timeline-toggle aria-expanded="false" aria-controls="timeline-2022-detail">
               <span class="year">2022</span>
               <h3>Second round</h3>
               <p>147 universities, discipline-level adjustment, and a more dynamic review process.</p>
-              <button class="timeline-toggle" type="button" data-timeline-toggle aria-expanded="false">Details</button>
-              <div class="timeline-detail" hidden>
+              <div class="timeline-detail" id="timeline-2022-detail" role="dialog" aria-label="Second round details" hidden>
                 <p>The second round removed three-level labels and made evaluation more cyclical, signaling that DFC status is meant to remain developmental rather than fixed.</p>
-                <button class="timeline-close" type="button">Close</button>
               </div>
             </article>
           </div>
@@ -465,6 +457,6 @@
       </div>
     </aside>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=timeline-modal-20260609"></script>
   </body>
 </html>

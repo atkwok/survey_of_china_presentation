@@ -12,7 +12,7 @@ const sourcePanels = Array.from(document.querySelectorAll(".source-panel"));
 const drawerContext = document.querySelector("#drawerContext");
 const comparisonButtons = Array.from(document.querySelectorAll(".comparison-tab"));
 const timelineToggles = Array.from(document.querySelectorAll("[data-timeline-toggle]"));
-const timelineCloseButtons = Array.from(document.querySelectorAll(".timeline-close"));
+const timelineDetails = Array.from(document.querySelectorAll(".timeline-detail"));
 
 let currentIndex = 0;
 let lastFocusedElement = null;
@@ -179,21 +179,36 @@ comparisonButtons.forEach((button) => {
 });
 
 timelineToggles.forEach((toggle) => {
-  toggle.addEventListener("click", () => {
+  toggle.addEventListener("click", (event) => {
+    if (event.target.closest(".timeline-detail")) {
+      return;
+    }
+
+    const isExpanded = toggle.getAttribute("aria-expanded") === "true";
+    closeAllTimelineDetails(toggle);
+    setTimelineDetail(toggle, !isExpanded);
+  });
+
+  toggle.addEventListener("keydown", (event) => {
+    if (!["Enter", " "].includes(event.key)) {
+      return;
+    }
+
+    event.preventDefault();
     const isExpanded = toggle.getAttribute("aria-expanded") === "true";
     closeAllTimelineDetails(toggle);
     setTimelineDetail(toggle, !isExpanded);
   });
 });
 
-timelineCloseButtons.forEach((button) => {
-  button.addEventListener("click", () => {
-    const timelineItem = button.closest(".timeline-item");
-    const toggle = timelineItem?.querySelector("[data-timeline-toggle]");
+timelineDetails.forEach((detail) => {
+  detail.addEventListener("click", (event) => {
+    event.stopPropagation();
+    const timelineItem = detail.closest(".timeline-item");
 
-    if (toggle) {
-      setTimelineDetail(toggle, false);
-      toggle.focus();
+    if (timelineItem) {
+      setTimelineDetail(timelineItem, false);
+      timelineItem.focus();
     }
   });
 });
